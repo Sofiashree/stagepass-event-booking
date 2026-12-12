@@ -52,8 +52,8 @@ export function SearchFilterBar({ filters, onChange, onSearch, onReset, loading 
         </button>
       </div>
 
-      <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-6">
-        <div className="lg:col-span-2">
+      <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-12">
+        <div className="lg:col-span-3">
           <label htmlFor="filter-name" className="mb-1 block text-[11px] font-semibold uppercase tracking-wider text-ink/60">
             Event Name
           </label>
@@ -70,7 +70,7 @@ export function SearchFilterBar({ filters, onChange, onSearch, onReset, loading 
           </div>
         </div>
 
-        <div>
+        <div className="lg:col-span-2">
           <label htmlFor="filter-venue" className="mb-1 block text-[11px] font-semibold uppercase tracking-wider text-ink/60">
             Venue
           </label>
@@ -84,7 +84,7 @@ export function SearchFilterBar({ filters, onChange, onSearch, onReset, loading 
           />
         </div>
 
-        <div>
+        <div className="lg:col-span-2">
           <label htmlFor="filter-start-date" className="mb-1 block text-[11px] font-semibold uppercase tracking-wider text-ink/60">
             From Date
           </label>
@@ -97,7 +97,7 @@ export function SearchFilterBar({ filters, onChange, onSearch, onReset, loading 
           />
         </div>
 
-        <div>
+        <div className="lg:col-span-2">
           <label htmlFor="filter-end-date" className="mb-1 block text-[11px] font-semibold uppercase tracking-wider text-ink/60">
             To Date
           </label>
@@ -110,7 +110,7 @@ export function SearchFilterBar({ filters, onChange, onSearch, onReset, loading 
           />
         </div>
 
-        <div className="flex items-end gap-2">
+        <div className="flex items-end gap-2 lg:col-span-3">
           <div className="flex-1">
             <label htmlFor="filter-min-price" className="mb-1 block text-[11px] font-semibold uppercase tracking-wider text-ink/60">
               Min $
