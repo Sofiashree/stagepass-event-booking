@@ -1,8 +1,10 @@
+import os
 from pathlib import Path
 from typing import Generator
 
 from sqlalchemy import create_engine
 from sqlalchemy.orm import DeclarativeBase, Session, sessionmaker
+from sqlalchemy.pool import NullPool
 
 from app.core.config import get_settings
 
@@ -19,7 +21,14 @@ def _build_engine():
         if raw_path != ":memory:":
             Path(raw_path).parent.mkdir(parents=True, exist_ok=True)
         return create_engine(url, connect_args={"check_same_thread": False})
-    return create_engine(url, pool_pre_ping=True)
+
+    engine_kwargs = {
+        "pool_pre_ping": True,
+        "connect_args": {"prepare_threshold": None},
+    }
+    if os.getenv("VERCEL"):
+        engine_kwargs["poolclass"] = NullPool
+    return create_engine(url, **engine_kwargs)
 
 
 engine = _build_engine()
