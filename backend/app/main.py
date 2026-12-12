@@ -5,11 +5,12 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
 from app.core.config import get_settings
-from app.core.database import Base, engine
+from app.core.database import Base, SessionLocal, engine
 from app.core.exceptions import AppError
 from app.routers.auth import router as auth_router
 from app.routers.bookings import router as bookings_router
 from app.routers.events import router as events_router
+from app.seed import seed_database
 
 
 def create_app(seed_on_startup: bool = True) -> FastAPI:
@@ -19,6 +20,12 @@ def create_app(seed_on_startup: bool = True) -> FastAPI:
     @asynccontextmanager
     async def lifespan(app: FastAPI):
         Base.metadata.create_all(bind=engine)
+        if seed_on_startup:
+            db = SessionLocal()
+            try:
+                seed_database(db)
+            finally:
+                db.close()
         yield
 
     application = FastAPI(
