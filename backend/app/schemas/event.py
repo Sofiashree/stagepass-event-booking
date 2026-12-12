@@ -1,14 +1,9 @@
-from datetime import datetime, timezone
+from datetime import datetime
 from decimal import Decimal
 
 from pydantic import BaseModel, ConfigDict, Field, StrictInt, field_validator
 
-
-def ensure_utc(dt: datetime) -> datetime:
-    """Normalize naive or offset datetimes to timezone-aware UTC."""
-    if dt.tzinfo is None:
-        return dt.replace(tzinfo=timezone.utc)
-    return dt.astimezone(timezone.utc)
+from app.core.datetime_utils import ensure_utc
 
 
 def _normalize_required_text(value: str, field_name: str) -> str:

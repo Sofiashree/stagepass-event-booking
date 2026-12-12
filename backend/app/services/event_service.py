@@ -1,10 +1,11 @@
 from datetime import date, datetime, time, timezone
 from decimal import Decimal
 
+from app.core.datetime_utils import ensure_utc
 from app.core.exceptions import BadRequestError, ConflictError, NotFoundError
 from app.models.event import Event
 from app.repositories.event_repository import EventRepository
-from app.schemas.event import EventCreate, EventUpdate, ensure_utc
+from app.schemas.event import EventCreate, EventUpdate
 
 
 class EventService:
