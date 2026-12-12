@@ -1,0 +1,10 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer utilities {
+  .ticket-perforation {
+    background-image: radial-gradient(circle at 0 50%, #FAF8F5 8px, transparent 8.5px),
+      radial-gradient(circle at 100% 50%, #FAF8F5 8px, transparent 8.5px);
+  }
+}
