@@ -8,6 +8,7 @@ from app.core.config import get_settings
 from app.core.database import Base, engine
 from app.core.exceptions import AppError
 from app.routers.auth import router as auth_router
+from app.routers.events import router as events_router
 
 
 def create_app(seed_on_startup: bool = True) -> FastAPI:
@@ -42,6 +43,7 @@ def create_app(seed_on_startup: bool = True) -> FastAPI:
         return {"status": "ok"}
 
     application.include_router(auth_router)
+    application.include_router(events_router)
     return application
 
 
