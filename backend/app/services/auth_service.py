@@ -28,17 +28,17 @@ class AuthService:
             password_hash=hash_password(payload.password),
             role=payload.role,
         )
-        token = create_access_token(user_id=user.id, role=user.role)
-        return TokenResponse(
-            access_token=token,
-            user=UserResponse.model_validate(user),
-        )
+        return self._build_token_response(user)
 
     def login(self, payload: LoginRequest) -> TokenResponse:
         user = self.user_repo.get_by_email(payload.email)
         if user is None or not verify_password(payload.password, user.password_hash):
             raise UnauthorizedError("Invalid email or password.")
 
+        return self._build_token_response(user)
+
+    @staticmethod
+    def _build_token_response(user) -> TokenResponse:
         token = create_access_token(user_id=user.id, role=user.role)
         return TokenResponse(
             access_token=token,
